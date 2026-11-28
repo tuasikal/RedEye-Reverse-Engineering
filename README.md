@@ -44,5 +44,12 @@ Catatan triage awal dan analisis statis berkas sampel biner RedEye.exe di lingku
 ## Perintah Pemeriksaan Lanjutan
 
 * Informasi header dan metadata: rabin2 -I RedEye.exe dan objdump -p RedEye.exe
+
+## Catatan Mitigasi dan Deteksi
+
+* Pemantauan eksekusi .NET: awasi biner berbasis CIL / mscoree.dll yang berjalan dari direktori pengguna seperti Downloads, Temp, atau AppData.
+* Inkonsistensi metadata dan nama berkas: perhatikan berkas dengan metadata menyerupai komponen sistem seperti Windows Update namun memiliki nama internal berbeda atau dijalankan di luar jalur sistem resmi.
+* Permintaan hak akses: beri perhatian khusus pada aplikasi non-sistem yang meminta requestedExecutionLevel level="highestAvailable" tanpa tanda tangan penerbit tepercaya.
+* Triage ukuran seksi: audit biner .NET dengan ukuran seksi .text yang jauh melebihi ukuran stub standar untuk mendeteksi payload atau resource tersembunyi.
 * Daftar seksi dan entropi: rabin2 -S RedEye.exe, rabin2 -E RedEye.exe, dan objdump -h RedEye.exe
 * Ekstraksi string ASCII dan UTF-16LE: rabin2 -z RedEye.exe, rabin2 -zz RedEye.exe, dan strings -el RedEye.exe
